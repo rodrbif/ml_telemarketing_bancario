@@ -1,5 +1,7 @@
-# -*- coding: utf-8 -*-
 """
+Implementação e Análise Comparativa de Algoritmos de Classificação Aplicados
+ao Telemarketing Bancário
+
 Comparação de algoritmos de classificação - Bank Marketing (UCI)
 Alvo: y ("yes"/"no") -> o cliente aderiu ao depósito a prazo?
 
