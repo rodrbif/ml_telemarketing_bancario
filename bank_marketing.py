@@ -35,9 +35,9 @@ from sklearn.naive_bayes import GaussianNB, BernoulliNB
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import roc_auc_score
 
-# ==============================================================================
+
 # 0. PARÂMETROS DO EXPERIMENTO
-# ==============================================================================
+
 CAMINHO_CSV = os.path.join("dataset", "bank-full.csv")
 PASTA_SAIDA = "resultados"
 SEED = 42
@@ -54,9 +54,9 @@ ARV_MIN_FOLHA = 10
 
 os.makedirs(PASTA_SAIDA, exist_ok=True)
 
-# ==============================================================================
+
 # 1. CARGA E ANÁLISE EXPLORATÓRIA
-# ==============================================================================
+
 def carregar_dados():
     """Lê o CSV (separador ';')."""
     if not os.path.exists(CAMINHO_CSV):
@@ -77,9 +77,9 @@ def explorar(df):
     print((df["y"].value_counts(normalize=True) * 100).round(2).to_string())
 
 
-# ==============================================================================
+
 # 2. PRÉ-PROCESSAMENTO
-# ==============================================================================
+
 COLS_NUM = ["age", "balance", "day", "campaign", "pdays", "previous"]
 COLS_YN = ["default", "housing", "loan"]
 COLS_CAT = ["job", "marital", "education", "contact", "month", "poutcome"]
@@ -144,9 +144,9 @@ def pesos_balanceados(y):
     return np.where(y == 1, n / (2 * n1), n / (2 * (n - n1)))
 
 
-# ==============================================================================
+
 # 3. ALGORITMOS IMPLEMENTADOS DO ZERO
-# ==============================================================================
+
 
 # ---------- 3.1 Regressão Logística (gradiente descendente) ----------
 class RegressaoLogistica:
@@ -279,9 +279,9 @@ class ArvoreCART:
         return no["proba"]
 
 
-# ==============================================================================
+
 # 4. EQUIVALENTES DO SCIKIT-LEARN
-# ==============================================================================
+
 class SklearnNB:
     """GaussianNB (numéricas) + BernoulliNB (binárias), somando log-verossimilhanças.
     Prioris iguais (balanceado), como na versão própria."""
@@ -334,9 +334,9 @@ def criar_modelos(n_num):
     }
 
 
-# ==============================================================================
+
 # 5. MÉTRICAS (calculadas manualmente a partir da matriz de confusão)
-# ==============================================================================
+
 def metricas(y_real, proba):
     pred = (proba >= LIMIAR).astype(int)
     vp = np.sum((y_real == 1) & (pred == 1))
@@ -351,9 +351,9 @@ def metricas(y_real, proba):
             "ROC-AUC": roc_auc_score(y_real, proba)}
 
 
-# ==============================================================================
+
 # 6. EXPERIMENTO: treina, mede tempos e avalia em uma partição
-# ==============================================================================
+
 def rodar_experimento(X_df, y, seed):
     """Treina e avalia os modelos em uma partição.
 
@@ -397,9 +397,9 @@ def rodar_experimento(X_df, y, seed):
     return metricas_particao, previsoes_particao
 
 
-# ==============================================================================
-# 7. PROGRAMA PRINCIPAL
-# ==============================================================================
+
+# 7. main
+
 def main():
     pd.set_option("display.width", 200)
 
